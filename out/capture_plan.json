@@ -1,0 +1,1596 @@
+{
+ "units": {
+  "joints_rad": "rad",
+  "joints_deg": "deg",
+  "clearances_mm": "mm"
+ },
+ "joint_order": [
+  "base",
+  "shoulder",
+  "elbow",
+  "wrist_pitch",
+  "wrist_roll"
+ ],
+ "rest_pose_rad": [
+  0.0,
+  0.0,
+  1.5708,
+  0.0,
+  0.0,
+  1.2
+ ],
+ "checks": "Capture-plan generator: safe arm poses that show the boards to the wrist camera from varied angles.\n\nSafety checks for every pose (all with roarm_mcp, nothing is moved):\n  * roarm_mcp Governor.check_joints: inside the joint limits minus the governor's margin;\n  * roarm_mcp ArmModel.contacts: no self or table contact;\n  * roarm_mcp ArmModel.table_clearance_mm >= 60 mm. NOTE: that value is capped at 63.1 mm by the base turret\n    cylinder (it is on link1 and its bottom is 63.1 mm above the table at every pose), so we ALSO require\n    >= 60 mm for every moving geom above the turret (link2 and beyond), the tool centre point and the camera pod;\n  * camera pod (not in roarm_mcp's model): a sphere around the camera, inflated by the mount uncertainty, must keep\n    >= 60 mm from the table, >= 60 mm from the drawer top under C4, and must not touch the turret/upper arm/forearm;\n  * path: Governor.check_path from HOME (rest) to the pose, and from the previous pose in the list; every waypoint\n    of those paths also gets the pod check (>= the governor's planning clearance, 18 mm).",
+ "assumptions": {
+  "board_A_page_centre_m": [
+   0.225,
+   0.0,
+   0.0
+  ],
+  "board_A_long_side": "across (world y)",
+  "C_board_page_centres_m": {
+   "C1": [
+    0.25,
+    0.3,
+    0.0
+   ],
+   "C2": [
+    0.52,
+    0.0,
+    0.0
+   ],
+   "C3": [
+    0.25,
+    -0.3,
+    0.0
+   ],
+   "C4": [
+    0.06,
+    -0.325,
+    0.06
+   ]
+  },
+  "drawer_top_m": 0.06,
+  "drawer_footprint_centre_half_m": [
+   [
+    0.0595,
+    -0.32
+   ],
+   [
+    0.0995,
+    0.149
+   ]
+  ],
+  "max_safe_drawer_top_m": "largest drawer-top height (of 0.06/0.10/0.15/0.20/0.30/0.40 m) at which the pose and its paths pass; skip poses below the measured height",
+  "camera_mount_link5_m": [
+   0.012,
+   -0.03,
+   0.06
+  ],
+  "camera_tilt_deg": 34,
+  "camera_hfov_deg": 60,
+  "pod_radius_m_incl_uncertainty": 0.035
+ },
+ "how_to_run": "Move in list order. 'via_home' = go to rest first. Hold still 1 s, read joints, take photo.",
+ "poses": [
+  {
+   "index": 0,
+   "joints_rad": [
+    -0.4721,
+    -0.06883,
+    2.02051,
+    1.22549,
+    2.33737
+   ],
+   "joints_deg": [
+    -27.05,
+    -3.94,
+    115.77,
+    70.22,
+    133.92
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 234,
+   "camera_to_board_mm_nominal": 244.5,
+   "view_angle_deg": 32.6,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 111.6,
+    "arm_to_drawer": 130.7,
+    "pod_to_table": 159.6,
+    "pod_to_drawer": 141.4,
+    "pod_to_arm": 30.6
+   },
+   "path_from_home": {
+    "waypoints": 47,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 128.80800483667448
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 1,
+   "joints_rad": [
+    0.36776,
+    0.31702,
+    2.85436,
+    -0.84931,
+    0.11414
+   ],
+   "joints_deg": [
+    21.07,
+    18.16,
+    163.54,
+    -48.66,
+    6.54
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 64,
+   "camera_to_board_mm_nominal": 128.5,
+   "view_angle_deg": 13.6,
+   "clearances_mm": {
+    "roarm_table_clearance": 61.3,
+    "arm_above_turret_to_table": 61.3,
+    "arm_to_drawer": 164.3,
+    "pod_to_table": 90.3,
+    "pod_to_drawer": 200.6,
+    "pod_to_arm": 65.0
+   },
+   "path_from_home": {
+    "waypoints": 26,
+    "roarm_min_clearance_mm": 61.34617073686521,
+    "pod_drawer_min_clearance_mm": 90.33671441701301
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 2,
+   "joints_rad": [
+    1.03798,
+    0.34243,
+    1.83129,
+    1.32882,
+    -0.41758
+   ],
+   "joints_deg": [
+    59.47,
+    19.62,
+    104.93,
+    76.14,
+    -23.93
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 45,
+   "camera_to_board_mm_nominal": 240.7,
+   "view_angle_deg": 53.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 100.2,
+    "arm_to_drawer": 170.1,
+    "pod_to_table": 105.7,
+    "pod_to_drawer": 320.5,
+    "pod_to_arm": 62.3
+   },
+   "path_from_home": {
+    "waypoints": 27,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 105.6805861892606
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 3,
+   "joints_rad": [
+    0.15055,
+    0.46224,
+    1.64233,
+    1.21562,
+    1.48153
+   ],
+   "joints_deg": [
+    8.63,
+    26.48,
+    94.1,
+    69.65,
+    84.89
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 53,
+   "camera_to_board_mm_nominal": 157.4,
+   "view_angle_deg": 36.2,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 83.4,
+    "arm_to_drawer": 161.4,
+    "pod_to_table": 104.6,
+    "pod_to_drawer": 162.9,
+    "pod_to_arm": 64.7
+   },
+   "path_from_home": {
+    "waypoints": 30,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 104.572560645258
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 4,
+   "joints_rad": [
+    -0.13542,
+    -0.38315,
+    2.57037,
+    -0.27425,
+    0.85809
+   ],
+   "joints_deg": [
+    -7.76,
+    -21.95,
+    147.27,
+    -15.71,
+    49.17
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 50,
+   "camera_to_board_mm_nominal": 243.8,
+   "view_angle_deg": 51.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.0,
+    "arm_to_drawer": 162.1,
+    "pod_to_table": 191.9,
+    "pod_to_drawer": 169.8,
+    "pod_to_arm": 71.7
+   },
+   "path_from_home": {
+    "waypoints": 20,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.57517687020285
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 5,
+   "joints_rad": [
+    -0.38354,
+    -0.29897,
+    2.67321,
+    -0.4563,
+    0.81773
+   ],
+   "joints_deg": [
+    -21.98,
+    -17.13,
+    153.16,
+    -26.14,
+    46.85
+   ],
+   "gripper": 1.2,
+   "board": "C2",
+   "expected_corners_nominal": 40,
+   "camera_to_board_mm_nominal": 433.3,
+   "view_angle_deg": 50.1,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 112.7,
+    "arm_to_drawer": 128.1,
+    "pod_to_table": 176.3,
+    "pod_to_drawer": 136.8,
+    "pod_to_arm": 70.8
+   },
+   "path_from_home": {
+    "waypoints": 23,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 128.08715985349752
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.15,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 6,
+   "joints_rad": [
+    -0.28994,
+    0.47433,
+    1.77494,
+    1.1099,
+    -2.68539
+   ],
+   "joints_deg": [
+    -16.61,
+    27.18,
+    101.7,
+    63.59,
+    -153.86
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 76,
+   "camera_to_board_mm_nominal": 135.9,
+   "view_angle_deg": 23.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 66.5,
+    "arm_to_drawer": 101.5,
+    "pod_to_table": 90.3,
+    "pod_to_drawer": 122.3,
+    "pod_to_arm": 66.3
+   },
+   "path_from_home": {
+    "waypoints": 54,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 90.25370099264849
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 7,
+   "joints_rad": [
+    0.01979,
+    -0.58735,
+    2.9164,
+    -0.35638,
+    -1.00175
+   ],
+   "joints_deg": [
+    1.13,
+    -33.65,
+    167.1,
+    -20.42,
+    -57.4
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 112,
+   "camera_to_board_mm_nominal": 241.6,
+   "view_angle_deg": 53.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.0,
+    "arm_to_drawer": 162.3,
+    "pod_to_table": 167.2,
+    "pod_to_drawer": 203.9,
+    "pod_to_arm": 66.6
+   },
+   "path_from_home": {
+    "waypoints": 27,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.63610738063235
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 8,
+   "joints_rad": [
+    0.38833,
+    0.41305,
+    1.1901,
+    1.53015,
+    0.25341
+   ],
+   "joints_deg": [
+    22.25,
+    23.67,
+    68.19,
+    87.67,
+    14.52
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 76,
+   "camera_to_board_mm_nominal": 226.0,
+   "view_angle_deg": 33.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 106.6,
+    "arm_to_drawer": 164.4,
+    "pod_to_table": 173.7,
+    "pod_to_drawer": 281.9,
+    "pod_to_arm": 60.1
+   },
+   "path_from_home": {
+    "waypoints": 31,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.61022937815545
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 9,
+   "joints_rad": [
+    1.06734,
+    -0.27009,
+    2.22674,
+    0.58888,
+    -1.26228
+   ],
+   "joints_deg": [
+    61.15,
+    -15.47,
+    127.58,
+    33.74,
+    -72.32
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 53,
+   "camera_to_board_mm_nominal": 259.7,
+   "view_angle_deg": 38.6,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 112.6,
+    "arm_to_drawer": 165.2,
+    "pod_to_table": 177.9,
+    "pod_to_drawer": 328.8,
+    "pod_to_arm": 69.2
+   },
+   "path_from_home": {
+    "waypoints": 26,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.88818194783013
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 10,
+   "joints_rad": [
+    -0.2166,
+    0.05861,
+    2.25616,
+    0.40892,
+    -1.26897
+   ],
+   "joints_deg": [
+    -12.41,
+    3.36,
+    129.27,
+    23.43,
+    -72.71
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 50,
+   "camera_to_board_mm_nominal": 165.9,
+   "view_angle_deg": 34.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 97.7,
+    "arm_to_drawer": 124.9,
+    "pod_to_table": 122.0,
+    "pod_to_drawer": 150.6,
+    "pod_to_arm": 70.1
+   },
+   "path_from_home": {
+    "waypoints": 26,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 122.04362796506143
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 11,
+   "joints_rad": [
+    1.15798,
+    0.81951,
+    0.9001,
+    1.06196,
+    -1.35716
+   ],
+   "joints_deg": [
+    66.35,
+    46.95,
+    51.57,
+    60.85,
+    -77.76
+   ],
+   "gripper": 1.2,
+   "board": "C1",
+   "expected_corners_nominal": 18,
+   "camera_to_board_mm_nominal": 174.9,
+   "view_angle_deg": 35.1,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 76.8,
+    "arm_to_drawer": 171.6,
+    "pod_to_table": 100.0,
+    "pod_to_drawer": 499.5,
+    "pod_to_arm": 65.5
+   },
+   "path_from_home": {
+    "waypoints": 28,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 100.01254333454229
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 12,
+   "joints_rad": [
+    -0.44641,
+    0.14431,
+    2.19937,
+    0.30022,
+    1.7092
+   ],
+   "joints_deg": [
+    -25.58,
+    8.27,
+    126.01,
+    17.2,
+    97.93
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 92,
+   "camera_to_board_mm_nominal": 175.8,
+   "view_angle_deg": 46.2,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 94.2,
+    "arm_to_drawer": 81.6,
+    "pod_to_table": 101.4,
+    "pod_to_drawer": 63.4,
+    "pod_to_arm": 73.7
+   },
+   "path_from_home": {
+    "waypoints": 35,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 63.39970287996195
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 13,
+   "joints_rad": [
+    1.03061,
+    -1.18493,
+    2.50621,
+    0.81683,
+    0.03454
+   ],
+   "joints_deg": [
+    59.05,
+    -67.89,
+    143.6,
+    46.8,
+    1.98
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 54,
+   "camera_to_board_mm_nominal": 253.5,
+   "view_angle_deg": 23.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 109.1,
+    "arm_to_drawer": 123.1,
+    "pod_to_table": 190.8,
+    "pod_to_drawer": 220.8,
+    "pod_to_arm": 41.7
+   },
+   "path_from_home": {
+    "waypoints": 24,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 123.12529163542207
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 14,
+   "joints_rad": [
+    -0.35712,
+    0.3096,
+    2.91411,
+    -1.26514,
+    0.06255
+   ],
+   "joints_deg": [
+    -20.46,
+    17.74,
+    166.97,
+    -72.49,
+    3.58
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 44,
+   "camera_to_board_mm_nominal": 182.0,
+   "view_angle_deg": 33.9,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 104.3,
+    "arm_to_drawer": 78.4,
+    "pod_to_table": 129.4,
+    "pod_to_drawer": 103.7,
+    "pod_to_arm": 60.3
+   },
+   "path_from_home": {
+    "waypoints": 27,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 78.36448627833718
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 15,
+   "joints_rad": [
+    1.04381,
+    0.62057,
+    1.57623,
+    1.49821,
+    -1.56708
+   ],
+   "joints_deg": [
+    59.81,
+    35.56,
+    90.31,
+    85.84,
+    -89.79
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 81,
+   "camera_to_board_mm_nominal": 243.3,
+   "view_angle_deg": 45.2,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 74.9,
+    "arm_to_drawer": 170.9,
+    "pod_to_table": 82.5,
+    "pod_to_drawer": 343.0,
+    "pod_to_arm": 60.8
+   },
+   "path_from_home": {
+    "waypoints": 32,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 82.46705369716607
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 16,
+   "joints_rad": [
+    0.22113,
+    -0.05075,
+    1.93577,
+    0.83385,
+    0.94867
+   ],
+   "joints_deg": [
+    12.67,
+    -2.91,
+    110.91,
+    47.78,
+    54.35
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 61,
+   "camera_to_board_mm_nominal": 211.3,
+   "view_angle_deg": 27.2,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 111.4,
+    "arm_to_drawer": 163.2,
+    "pod_to_table": 173.7,
+    "pod_to_drawer": 204.1,
+    "pod_to_arm": 68.1
+   },
+   "path_from_home": {
+    "waypoints": 19,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.65409630547344
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 17,
+   "joints_rad": [
+    -1.13,
+    -0.22084,
+    2.367,
+    0.26096,
+    -1.06199
+   ],
+   "joints_deg": [
+    -64.74,
+    -12.65,
+    135.62,
+    14.95,
+    -60.85
+   ],
+   "gripper": 1.2,
+   "board": "C4",
+   "expected_corners_nominal": 28,
+   "camera_to_board_mm_nominal": 215.6,
+   "view_angle_deg": 37.1,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 112.4,
+    "arm_to_drawer": 81.3,
+    "pod_to_table": 168.3,
+    "pod_to_drawer": 109.1,
+    "pod_to_arm": 70.1
+   },
+   "path_from_home": {
+    "waypoints": 23,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 81.3097972255191
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 18,
+   "joints_rad": [
+    -0.96717,
+    0.00074,
+    1.94603,
+    0.72563,
+    0.66522
+   ],
+   "joints_deg": [
+    -55.41,
+    0.04,
+    111.5,
+    41.58,
+    38.11
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 54,
+   "camera_to_board_mm_nominal": 250.6,
+   "view_angle_deg": 20.2,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 111.1,
+    "arm_to_drawer": 87.2,
+    "pod_to_table": 169.9,
+    "pod_to_drawer": 109.9,
+    "pod_to_arm": 68.6
+   },
+   "path_from_home": {
+    "waypoints": 20,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 87.21657278739046
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 19,
+   "joints_rad": [
+    0.10195,
+    0.61156,
+    1.541,
+    1.45224,
+    2.76746
+   ],
+   "joints_deg": [
+    5.84,
+    35.04,
+    88.29,
+    83.21,
+    158.56
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 84,
+   "camera_to_board_mm_nominal": 142.1,
+   "view_angle_deg": 13.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 74.0,
+    "arm_to_drawer": 160.1,
+    "pod_to_table": 103.8,
+    "pod_to_drawer": 172.9,
+    "pod_to_arm": 60.5
+   },
+   "path_from_home": {
+    "waypoints": 56,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 102.89945101203834
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 20,
+   "joints_rad": [
+    0.11052,
+    -0.01635,
+    2.53431,
+    0.22054,
+    -2.6073
+   ],
+   "joints_deg": [
+    6.33,
+    -0.94,
+    145.21,
+    12.64,
+    -149.39
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 132,
+   "camera_to_board_mm_nominal": 190.6,
+   "view_angle_deg": 55.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 80.2,
+    "arm_to_drawer": 162.4,
+    "pod_to_table": 88.7,
+    "pod_to_drawer": 184.5,
+    "pod_to_arm": 38.2
+   },
+   "path_from_home": {
+    "waypoints": 53,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 88.74733725396132
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 21,
+   "joints_rad": [
+    1.52375,
+    0.58138,
+    1.86174,
+    1.54698,
+    -2.26275
+   ],
+   "joints_deg": [
+    87.3,
+    33.31,
+    106.67,
+    88.64,
+    -129.65
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 57,
+   "camera_to_board_mm_nominal": 255.8,
+   "view_angle_deg": 35.3,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 75.3,
+    "arm_to_drawer": 172.7,
+    "pod_to_table": 101.4,
+    "pod_to_drawer": 292.6,
+    "pod_to_arm": 42.0
+   },
+   "path_from_home": {
+    "waypoints": 46,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 89.58895032488368
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 22,
+   "joints_rad": [
+    0.21855,
+    0.00784,
+    2.09194,
+    0.37775,
+    -1.4699
+   ],
+   "joints_deg": [
+    12.52,
+    0.45,
+    119.86,
+    21.64,
+    -84.22
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 68,
+   "camera_to_board_mm_nominal": 216.8,
+   "view_angle_deg": 46.6,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 111.0,
+    "arm_to_drawer": 163.1,
+    "pod_to_table": 161.1,
+    "pod_to_drawer": 253.4,
+    "pod_to_arm": 70.7
+   },
+   "path_from_home": {
+    "waypoints": 30,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.05023481880806
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 23,
+   "joints_rad": [
+    -0.20591,
+    -1.0865,
+    2.39957,
+    1.03937,
+    -1.37654
+   ],
+   "joints_deg": [
+    -11.8,
+    -62.25,
+    137.49,
+    59.55,
+    -78.87
+   ],
+   "gripper": 1.2,
+   "board": "C3",
+   "expected_corners_nominal": 40,
+   "camera_to_board_mm_nominal": 434.8,
+   "view_angle_deg": 48.7,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 110.1,
+    "arm_to_drawer": 163.0,
+    "pod_to_table": 182.4,
+    "pod_to_drawer": 213.3,
+    "pod_to_arm": 30.8
+   },
+   "path_from_home": {
+    "waypoints": 28,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.63428733116268
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 24,
+   "joints_rad": [
+    0.39081,
+    -0.37689,
+    2.66595,
+    -0.30681,
+    0.29851
+   ],
+   "joints_deg": [
+    22.39,
+    -21.59,
+    152.75,
+    -17.58,
+    17.1
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 74,
+   "camera_to_board_mm_nominal": 233.8,
+   "view_angle_deg": 34.8,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.0,
+    "arm_to_drawer": 163.0,
+    "pod_to_table": 186.9,
+    "pod_to_drawer": 232.0,
+    "pod_to_arm": 69.4
+   },
+   "path_from_home": {
+    "waypoints": 22,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.7416701439011
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 25,
+   "joints_rad": [
+    -0.21508,
+    0.52909,
+    1.29163,
+    1.53201,
+    1.76816
+   ],
+   "joints_deg": [
+    -12.32,
+    30.31,
+    74.01,
+    87.78,
+    101.31
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 155,
+   "camera_to_board_mm_nominal": 207.1,
+   "view_angle_deg": 33.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 105.0,
+    "arm_to_drawer": 139.9,
+    "pod_to_table": 136.3,
+    "pod_to_drawer": 123.3,
+    "pod_to_arm": 60.0
+   },
+   "path_from_home": {
+    "waypoints": 36,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 123.34514891733053
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 26,
+   "joints_rad": [
+    0.2867,
+    0.13826,
+    2.6223,
+    -0.64324,
+    0.87787
+   ],
+   "joints_deg": [
+    16.43,
+    7.92,
+    150.25,
+    -36.86,
+    50.3
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 40,
+   "camera_to_board_mm_nominal": 161.5,
+   "view_angle_deg": 42.6,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 92.2,
+    "arm_to_drawer": 163.6,
+    "pod_to_table": 119.7,
+    "pod_to_drawer": 193.2,
+    "pod_to_arm": 70.1
+   },
+   "path_from_home": {
+    "waypoints": 22,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 119.74138892014993
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 27,
+   "joints_rad": [
+    -0.39075,
+    -0.61595,
+    2.77118,
+    0.05012,
+    -0.67033
+   ],
+   "joints_deg": [
+    -22.39,
+    -35.29,
+    158.78,
+    2.87,
+    -38.41
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 44,
+   "camera_to_board_mm_nominal": 205.7,
+   "view_angle_deg": 32.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 112.9,
+    "arm_to_drawer": 132.3,
+    "pod_to_table": 163.3,
+    "pod_to_drawer": 160.3,
+    "pod_to_arm": 65.5
+   },
+   "path_from_home": {
+    "waypoints": 25,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 132.25271864935758
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 28,
+   "joints_rad": [
+    -0.72758,
+    -0.21558,
+    1.92012,
+    0.74536,
+    -0.16469
+   ],
+   "joints_deg": [
+    -41.69,
+    -12.35,
+    110.02,
+    42.71,
+    -9.44
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 59,
+   "camera_to_board_mm_nominal": 253.4,
+   "view_angle_deg": 8.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 112.4,
+    "arm_to_drawer": 141.0,
+    "pod_to_table": 228.5,
+    "pod_to_drawer": 170.4,
+    "pod_to_arm": 67.6
+   },
+   "path_from_home": {
+    "waypoints": 15,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 141.00709914989042
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 29,
+   "joints_rad": [
+    -1.5987,
+    -0.57727,
+    2.41168,
+    0.23524,
+    1.17884
+   ],
+   "joints_deg": [
+    -91.6,
+    -33.07,
+    138.18,
+    13.48,
+    67.54
+   ],
+   "gripper": 1.2,
+   "board": "C4",
+   "expected_corners_nominal": 31,
+   "camera_to_board_mm_nominal": 270.0,
+   "view_angle_deg": 54.3,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.0,
+    "arm_to_drawer": 122.8,
+    "pod_to_table": 196.8,
+    "pod_to_drawer": 142.3,
+    "pod_to_arm": 72.5
+   },
+   "path_from_home": {
+    "waypoints": 32,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 122.84889322654357
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 30,
+   "joints_rad": [
+    -0.02262,
+    0.36376,
+    1.68768,
+    1.3942,
+    -1.79316
+   ],
+   "joints_deg": [
+    -1.3,
+    20.84,
+    96.7,
+    79.88,
+    -102.74
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 89,
+   "camera_to_board_mm_nominal": 180.8,
+   "view_angle_deg": 34.1,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 107.2,
+    "arm_to_drawer": 159.8,
+    "pod_to_table": 125.4,
+    "pod_to_drawer": 190.7,
+    "pod_to_arm": 62.2
+   },
+   "path_from_home": {
+    "waypoints": 36,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 125.42681709524459
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.1,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 31,
+   "joints_rad": [
+    0.89532,
+    0.28249,
+    1.29544,
+    1.54586,
+    0.0454
+   ],
+   "joints_deg": [
+    51.3,
+    16.19,
+    74.22,
+    88.57,
+    2.6
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 62,
+   "camera_to_board_mm_nominal": 257.6,
+   "view_angle_deg": 33.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 108.2,
+    "arm_to_drawer": 168.9,
+    "pod_to_table": 191.7,
+    "pod_to_drawer": 363.9,
+    "pod_to_arm": 59.8
+   },
+   "path_from_home": {
+    "waypoints": 31,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.74495505902388
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 32,
+   "joints_rad": [
+    -0.43775,
+    0.08814,
+    2.76502,
+    -0.72683,
+    1.13675
+   ],
+   "joints_deg": [
+    -25.08,
+    5.05,
+    158.42,
+    -41.64,
+    65.13
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 69,
+   "camera_to_board_mm_nominal": 180.6,
+   "view_angle_deg": 50.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 88.9,
+    "arm_to_drawer": 82.4,
+    "pod_to_table": 110.4,
+    "pod_to_drawer": 72.2,
+    "pod_to_arm": 71.1
+   },
+   "path_from_home": {
+    "waypoints": 24,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 72.23433183979225
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 33,
+   "joints_rad": [
+    -0.38136,
+    0.273,
+    2.38572,
+    -0.12589,
+    0.25762
+   ],
+   "joints_deg": [
+    -21.85,
+    15.64,
+    136.69,
+    -7.21,
+    14.76
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 62,
+   "camera_to_board_mm_nominal": 131.8,
+   "view_angle_deg": 8.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 64.2,
+    "arm_to_drawer": 63.1,
+    "pod_to_table": 91.9,
+    "pod_to_drawer": 71.9,
+    "pod_to_arm": 69.9
+   },
+   "path_from_home": {
+    "waypoints": 17,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 63.12843281656054
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 34,
+   "joints_rad": [
+    -0.90198,
+    0.31645,
+    1.84174,
+    1.43225,
+    2.40838
+   ],
+   "joints_deg": [
+    -51.68,
+    18.13,
+    105.52,
+    82.06,
+    137.99
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 85,
+   "camera_to_board_mm_nominal": 217.4,
+   "view_angle_deg": 22.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 107.8,
+    "arm_to_drawer": 71.4,
+    "pod_to_table": 140.0,
+    "pod_to_drawer": 94.8,
+    "pod_to_arm": 33.0
+   },
+   "path_from_home": {
+    "waypoints": 49,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 62.288293930150246
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.06,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 35,
+   "joints_rad": [
+    1.02597,
+    -0.51484,
+    2.51286,
+    -0.02391,
+    0.37509
+   ],
+   "joints_deg": [
+    58.78,
+    -29.5,
+    143.98,
+    -1.37,
+    21.49
+   ],
+   "gripper": 1.2,
+   "board": "C1",
+   "expected_corners_nominal": 24,
+   "camera_to_board_mm_nominal": 314.6,
+   "view_angle_deg": 36.5,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.1,
+    "arm_to_drawer": 162.1,
+    "pod_to_table": 211.1,
+    "pod_to_drawer": 307.0,
+    "pod_to_arm": 70.4
+   },
+   "path_from_home": {
+    "waypoints": 21,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.97931594430617
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.15,
+   "depends_on_drawer_height": true
+  },
+  {
+   "index": 36,
+   "joints_rad": [
+    -0.16337,
+    0.46088,
+    1.79299,
+    0.96953,
+    -0.57464
+   ],
+   "joints_deg": [
+    -9.36,
+    26.41,
+    102.73,
+    55.55,
+    -32.92
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 56,
+   "camera_to_board_mm_nominal": 135.6,
+   "view_angle_deg": 38.0,
+   "clearances_mm": {
+    "roarm_table_clearance": 62.3,
+    "arm_above_turret_to_table": 62.3,
+    "arm_to_drawer": 107.6,
+    "pod_to_table": 79.9,
+    "pod_to_drawer": 137.4,
+    "pod_to_arm": 65.9
+   },
+   "path_from_home": {
+    "waypoints": 20,
+    "roarm_min_clearance_mm": 62.285239915112534,
+    "pod_drawer_min_clearance_mm": 79.93728714201947
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 37,
+   "joints_rad": [
+    -0.00832,
+    0.30032,
+    1.41533,
+    1.31134,
+    -2.18276
+   ],
+   "joints_deg": [
+    -0.48,
+    17.21,
+    81.09,
+    75.13,
+    -125.06
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 46,
+   "camera_to_board_mm_nominal": 221.0,
+   "view_angle_deg": 38.1,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 108.0,
+    "arm_to_drawer": 160.2,
+    "pod_to_table": 168.0,
+    "pod_to_drawer": 222.1,
+    "pod_to_arm": 63.5
+   },
+   "path_from_home": {
+    "waypoints": 44,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 160.24104619665826
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 38,
+   "joints_rad": [
+    0.82118,
+    -0.39429,
+    2.75601,
+    -0.29189,
+    -0.78186
+   ],
+   "joints_deg": [
+    47.05,
+    -22.59,
+    157.91,
+    -16.72,
+    -44.8
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 40,
+   "camera_to_board_mm_nominal": 251.9,
+   "view_angle_deg": 41.8,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.0,
+    "arm_to_drawer": 163.4,
+    "pod_to_table": 172.9,
+    "pod_to_drawer": 286.8,
+    "pod_to_arm": 68.8
+   },
+   "path_from_home": {
+    "waypoints": 24,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.85583420428773
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  },
+  {
+   "index": 39,
+   "joints_rad": [
+    1.37774,
+    -0.51184,
+    2.2466,
+    0.98447,
+    -0.33221
+   ],
+   "joints_deg": [
+    78.94,
+    -29.33,
+    128.72,
+    56.41,
+    -19.03
+   ],
+   "gripper": 1.2,
+   "board": "A",
+   "expected_corners_nominal": 47,
+   "camera_to_board_mm_nominal": 250.6,
+   "view_angle_deg": 13.4,
+   "clearances_mm": {
+    "roarm_table_clearance": 63.1,
+    "arm_above_turret_to_table": 113.1,
+    "arm_to_drawer": 162.1,
+    "pod_to_table": 188.0,
+    "pod_to_drawer": 292.1,
+    "pod_to_arm": 65.7
+   },
+   "path_from_home": {
+    "waypoints": 28,
+    "roarm_min_clearance_mm": 63.09999999999999,
+    "pod_drawer_min_clearance_mm": 161.96631164049876
+   },
+   "path_from_previous": "direct",
+   "max_safe_drawer_top_m": 0.4,
+   "depends_on_drawer_height": false
+  }
+ ]
+}

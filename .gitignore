@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+# large or regenerated simulation outputs (see README.md and scripts/run_all.sh)
+out/*_raw.json
+out/*_results.json
+out/*_log.txt
+!out/run_log.txt
+out/sim_session/
