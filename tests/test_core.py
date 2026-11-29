@@ -27,6 +27,20 @@ from arm_calib.plan import SafetyModel, nominal_truth, sample_candidates, select
 from arm_calib.scene import WristCamRenderer, project_board_corners, random_truth
 
 
+def _can_render() -> bool:
+    """MuJoCo rendering needs an OpenGL context; GitHub's macOS runners have none."""
+    try:
+        model = mj.MjModel.from_xml_string("<mujoco><worldbody><geom size='.1'/></worldbody></mujoco>")
+        renderer = mj.Renderer(model, 8, 8)
+        renderer.close()
+        return True
+    except Exception:
+        return False
+
+
+needs_gl = pytest.mark.skipif(not _can_render(), reason="no OpenGL context for MuJoCo rendering on this machine")
+
+
 @pytest.fixture(scope="module")
 def poses() -> list[np.ndarray]:
     rng = np.random.default_rng(5)
@@ -86,6 +100,7 @@ def test_board_definitions_match_print_conventions():
         assert len(d) == 1 and len(d[0].ids) == (s.cols - 1) * (s.rows - 1)
 
 
+@needs_gl
 def test_render_matches_projection(poses):
     """The MuJoCo render (camera convention, texture placement, principal point, distortion warp) agrees with the
     OpenCV projection of the truth to a small fraction of a pixel."""
@@ -188,6 +203,7 @@ def test_fk_matches_mujoco_with_systematic_errors():
         assert np.allclose(T[:3, :3], arm.data.xmat[b].reshape(3, 3), atol=1e-12)
 
 
+@needs_gl
 def test_render_matches_projection_with_systematic_errors(poses):
     truth = random_truth(np.random.default_rng(4))
     truth.kin = _kin((1.0, -2.0, 1.5, 0.7, -1.2), link_mm=2.0)
@@ -311,6 +327,7 @@ def test_servo_model_quantises_and_keeps_persistent_error():
     assert not np.array_equal(ind.e, e1)
 
 
+@needs_gl
 def test_closed_loop_removes_persistent_error():
     """Exact calibration, a large persistent positioning error and no servo deadband: one look and one correction
     at the grasp pose remove most of the error; the open-loop move does not."""
